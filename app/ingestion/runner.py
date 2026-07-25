@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
+from app.db.store import save_items
 from app.ingestion.sources import BLOGS, YOUTUBE_CHANNELS
 from app.ingestion.youtube import YouTubeChannel
 
@@ -72,10 +73,10 @@ def _ingest_blogs(since: datetime) -> list[Item]:
 if __name__ == "__main__":
     since = datetime.now(timezone.utc) - timedelta(days=3)
     items = ingest(since)
-    print(f"\n{len(items)} item(s) au total depuis le {since:%Y-%m-%d}\n")
     for it in items:
         print(f"- [{it.kind}] [{it.published_at:%Y-%m-%d}] {it.source} — {it.title}")
-        print(f"  {it.url}  ({len(it.text or '')} caractères)")
+    saved = save_items(items)
+    print(f"\n{len(items)} item(s) récupéré(s), {saved} nouveau(x) enregistré(s)")
 
 
 # Pour tester ce fichier, depuis la racine du projet :

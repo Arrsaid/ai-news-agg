@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16
+    container_name: ainews-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ainews}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ainews}
+      POSTGRES_DB: ${POSTGRES_DB:-ainews}
+    ports:
+      - "5433:5432"
+    volumes:
+      - ainews-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ainews}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  ainews-data:
