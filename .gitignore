@@ -1,0 +1,19 @@
+# Environnement virtuel
+.venv/
+
+# Secrets — ne jamais commiter (le .env.example, lui, est versionné)
+.env
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Bases de données locales
+*.sqlite3
+
+# Fichiers d'IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
