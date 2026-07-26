@@ -21,4 +21,4 @@ def main(hours: int = 24):
 
 
 if __name__ == "__main__":
-    main(hours=24 * 7)  # Ingère et résume les dernières 24h
+    main(hours=24)  # Ingère et résume les dernières 24h

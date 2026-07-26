@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 from app.db.database import Session
 from app.db.models import Item
-from app.report.summarize import summarize
+from app.report.summarize import Newsletter, curate, summarize
 
 
 def build_report(hours: int = 24) -> str:
@@ -24,26 +24,36 @@ def build_report(hours: int = 24) -> str:
             else:
                 item.summary = "(pas de contenu disponible)"
         session.commit()
-        return render(items, since)
+        if not items:
+            return f"# Rapport IA — {datetime.now(timezone.utc):%d/%m/%Y}\n\nAucun contenu depuis le {since:%d/%m/%Y %H:%M} UTC."
+        newsletter = curate(items)
+        return render(items, newsletter)
 
 
-def render(items: list[Item], since: datetime) -> str:
+def render(items: list[Item], newsletter: Newsletter) -> str:
     now = datetime.now(timezone.utc)
     lines = [
         f"# Rapport IA — {now:%d/%m/%Y}",
         "",
-        f"{len(items)} contenu(s) depuis le {since:%d/%m/%Y %H:%M} UTC",
+        "Bonjour Said,",
+        "",
+        newsletter.intro,
         "",
     ]
-    for i, item in enumerate(items, start=1):
+    rank = 1
+    for pick in newsletter.picks:
+        if not 0 <= pick.index < len(items):
+            continue
+        item = items[pick.index]
         lines += [
-            f"## {i}. [{item.source}] {item.title}",
+            f"## {rank}. [{item.source}] {item.title}",
             "",
-            item.summary or "",
+            pick.angle,
             "",
             f"🔗 {item.url}",
             "",
         ]
+        rank += 1
     return "\n".join(lines)
 
 
