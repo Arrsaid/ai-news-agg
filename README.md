@@ -11,7 +11,7 @@ Un agrégateur d'actualités IA qui surveille des chaînes YouTube et des blogs 
 
 ## 📬 Le résultat
 
-![Newsletter reçue par email](docs/newsletter.png)
+![Newsletter reçue par email](docs/result.gif)
 
 ## ✨ Ce que fait le projet
 
