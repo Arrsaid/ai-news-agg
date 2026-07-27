@@ -1,0 +1,10 @@
+.venv/
+.git/
+.env
+__pycache__/
+*.pyc
+*.pyo
+docker/
+docs/
+*.md
+apercu.html
