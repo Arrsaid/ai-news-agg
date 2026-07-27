@@ -83,6 +83,12 @@ ai-news-agg/
 - **Coûts maîtrisés** : les résumés sont stockés en base et jamais régénérés ; la curation ne reçoit que les résumés courts, pas les textes bruts
 - **Fiabilité** : les titres et URLs de la newsletter viennent de la base de données, jamais du LLM
 
-## 🔜 Prochaines étapes
+## ☁️ Déploiement
 
-- Déploiement sur Render (cron quotidien + PostgreSQL managé)
+Le projet tourne en production sur **Render** :
+
+- **Cron Job** (runtime Docker) qui exécute `main.py` chaque matin à 6h UTC, puis s'éteint — aucun serveur allumé en permanence
+- **PostgreSQL managé** hébergé par Render — même code qu'en local, seule la `DATABASE_URL` change
+- **Secrets** (clé API, SMTP, base) gérés en variables d'environnement dans le dashboard — jamais dans le code
+
+Chaque `git push` déclenche automatiquement un nouveau build de l'image Docker.
